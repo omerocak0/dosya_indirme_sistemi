@@ -1,0 +1,18 @@
+{% extends 'index.html' %}
+{% block content %}
+<div class="p-4 bg-white rounded shadow-sm">
+    <h4 class="mb-3">{{ program.ad }}</h4>
+    
+    {% if program.aciklama %}
+    <p class="text-muted">{{ program.aciklama }}</p>
+    {% endif %}
+    
+    {% if program.dosya_key %}
+    <p><strong>Lisans Kodu:</strong> {{ program.dosya_key }}</p>
+    {% endif %}
+    
+    {% if program.indirme_linki %}
+    <a href="{{ program.indirme_linki }}" class="btn btn-primary">İndir</a>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'index.html' %}
+
+{% block content %}
+<div class="mb-4">
+    <h4>Hoşgeldiniz!</h4>
+    <p class="text-muted">MTÜ Dosya İndirme Sistemine Hoşgeldiniz. Buradan programları ve kategorilerini inceleyebilirsiniz.</p>
+</div>
+
+<h5>Kategoriler</h5>
+<ul class="list-group">
+    {% for k in kategoriler %}
+        <li class="list-group-item">
+            <a href="{% url 'kategori_detay' k.id %}" class="text-decoration-none">{{ k.ad }}</a>
+        </li>
+    {% empty %}
+        <li class="list-group-item">Henüz kategori eklenmemiş.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
